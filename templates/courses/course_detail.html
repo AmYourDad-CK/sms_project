@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ course.title }}{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-semibold">{{ course.code }}: {{ course.title }}</h1>
+<p class="my-2">{{ course.department.name }} | {{ course.credit_hours }} credit hours</p>
+<a href="{% url 'courses:update' course.pk %}" class="mr-4 underline">Edit</a>
+<a href="{% url 'courses:delete' course.pk %}" class="text-red-600 underline">Delete</a>
+<div class="mt-4 overflow-x-auto rounded-xl bg-white p-5 shadow">
+  <table class="min-w-full text-left text-sm">
+    <tr><th class="py-2">Student</th><th>Status</th></tr>
+    {% for e in enrollments %}<tr class="border-t"><td class="py-2"><a href="{% url 'students:detail' e.student.pk %}" class="underline">{{ e.student.full_name }}</a></td><td>{{ e.get_status_display }}</td></tr>
+    {% empty %}<tr><td colspan="2">No students enrolled.</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

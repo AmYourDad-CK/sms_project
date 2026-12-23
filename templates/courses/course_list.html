@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<div class="mb-4 flex flex-wrap justify-between gap-3">
+  <h1 class="text-2xl font-semibold">Courses</h1>
+  <a href="{% url 'courses:create' %}" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm text-white">Add Course</a>
+</div>
+<form method="get" class="mb-4 grid grid-cols-1 gap-3 rounded-xl bg-white p-4 shadow sm:grid-cols-4">
+  {% for field in form %}{% include "includes/form_field.html" %}{% endfor %}
+  <div class="flex items-center gap-3"><button class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm text-white">Apply</button><a href="?" class="text-sm underline">Clear</a></div>
+</form>
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  {% for c in page_obj %}
+    {% url 'courses:detail' c.pk as view_url %}{% url 'courses:update' c.pk as edit_url %}{% url 'courses:delete' c.pk as delete_url %}
+    <div class="rounded-xl bg-white p-5 shadow">
+      <h2 class="font-semibold">{{ c.title }}</h2>
+      <p class="text-sm">{{ c.code }} | {{ c.department.name }}</p>
+      <p class="text-sm">Credits: {{ c.credit_hours }} | Enrollments: {{ c.enrollment_count }}</p>
+      {% include "includes/actions.html" with view=view_url edit=edit_url delete=delete_url %}
+    </div>
+  {% empty %}
+    <p>No courses found. <a href="{% url 'courses:create' %}" class="underline">Add one</a>.</p>
+  {% endfor %}
+</div>
+{% include "includes/pagination.html" %}
+{% endblock %}

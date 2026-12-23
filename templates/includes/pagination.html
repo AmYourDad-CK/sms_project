@@ -1,0 +1,14 @@
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm" aria-label="Pagination">
+  <p>Showing {{ page_obj.start_index }} to {{ page_obj.end_index }} of {{ page_obj.paginator.count }}</p>
+  <div class="flex flex-wrap gap-1">
+    {% if page_obj.has_previous %}<a href="?{{ querystring }}page={{ page_obj.previous_page_number }}" class="rounded-lg border bg-white px-3 py-2">Previous</a>{% endif %}
+    {% for num in page_range %}
+      {% if num == page_obj.paginator.ELLIPSIS %}<span class="px-2 py-2">{{ num }}</span>
+      {% elif num == page_obj.number %}<span aria-current="page" class="rounded-lg bg-indigo-600 px-3 py-2 text-white">{{ num }}</span>
+      {% else %}<a href="?{{ querystring }}page={{ num }}" class="rounded-lg border bg-white px-3 py-2">{{ num }}</a>{% endif %}
+    {% endfor %}
+    {% if page_obj.has_next %}<a href="?{{ querystring }}page={{ page_obj.next_page_number }}" class="rounded-lg border bg-white px-3 py-2">Next</a>{% endif %}
+  </div>
+</nav>
+{% endif %}

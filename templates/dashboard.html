@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1 class="mb-4 text-2xl font-semibold">Dashboard</h1>
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+  <div class="rounded-xl bg-white p-5 shadow">Total students<p class="text-3xl font-bold">{{ total_students }}</p></div>
+  <div class="rounded-xl bg-white p-5 shadow">Active students<p class="text-3xl font-bold">{{ active_students }}</p></div>
+  <div class="rounded-xl bg-white p-5 shadow">Departments<p class="text-3xl font-bold">{{ total_departments }}</p></div>
+  <div class="rounded-xl bg-white p-5 shadow">Courses<p class="text-3xl font-bold">{{ total_courses }}</p></div>
+  <div class="rounded-xl bg-white p-5 shadow">Enrollments<p class="text-3xl font-bold">{{ total_enrollments }}</p></div>
+</div>
+<div class="mt-6 grid grid-cols-1 gap-4 xl:grid-cols-2">
+  <section class="overflow-x-auto rounded-xl bg-white p-5 shadow">
+    <h2 class="mb-2 font-semibold">Recent student registrations</h2>
+    <table class="min-w-full text-left text-sm">
+      <tr><th class="py-2">Name</th><th>Department</th><th>Joined</th></tr>
+      {% for s in recent_students %}<tr class="border-t"><td class="py-2">{{ s.full_name }}</td><td>{{ s.department.name }}</td><td>{{ s.joined_at|date:"d M Y" }}</td></tr>
+      {% empty %}<tr><td colspan="3">No students yet.</td></tr>{% endfor %}
+    </table>
+  </section>
+  <section class="overflow-x-auto rounded-xl bg-white p-5 shadow">
+    <h2 class="mb-2 font-semibold">Recent enrollments</h2>
+    <table class="min-w-full text-left text-sm">
+      <tr><th class="py-2">Student</th><th>Course</th><th>Status</th></tr>
+      {% for e in recent_enrollments %}<tr class="border-t"><td class="py-2">{{ e.student.full_name }}</td><td>{{ e.course.code }}</td><td>{{ e.get_status_display }}</td></tr>
+      {% empty %}<tr><td colspan="3">No enrollments yet.</td></tr>{% endfor %}
+    </table>
+  </section>
+</div>
+{% endblock %}

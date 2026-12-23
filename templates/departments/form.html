@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Add Department{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-xl rounded-xl bg-white p-6 shadow">
+  <h1 class="mb-4 text-xl font-semibold">Add Department</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="mb-4">
+      <label for="name" class="mb-1 block text-sm font-medium">Name *</label>
+      <input type="text" id="name" name="name" value="{{ values.name }}" maxlength="100"
+             class="w-full rounded-lg border px-3 py-2 text-sm {% if errors.name %}border-red-500{% else %}border-slate-300{% endif %}">
+      {% if errors.name %}<p class="mt-1 text-sm text-red-600">{{ errors.name }}</p>{% endif %}
+    </div>
+    <div class="mb-4">
+      <label for="code" class="mb-1 block text-sm font-medium">Code *</label>
+      <input type="text" id="code" name="code" value="{{ values.code }}" maxlength="20"
+             class="w-full rounded-lg border px-3 py-2 text-sm {% if errors.code %}border-red-500{% else %}border-slate-300{% endif %}">
+      {% if errors.code %}<p class="mt-1 text-sm text-red-600">{{ errors.code }}</p>{% endif %}
+    </div>
+    <div class="mb-4">
+      <label for="description" class="mb-1 block text-sm font-medium">Description</label>
+      <textarea id="description" name="description" rows="4" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">{{ values.description }}</textarea>
+    </div>
+    <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700">Save</button>
+    <a href="{% url 'departments:list' %}" class="ml-3 text-sm text-slate-600 hover:underline">Cancel</a>
+  </form>
+</div>
+{% endblock %}

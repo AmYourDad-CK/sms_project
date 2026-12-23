@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<h1 class="mb-4 text-2xl font-semibold">Courses</h1>
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  {% for course in courses %}
+  <div class="rounded-xl bg-white p-5 shadow">
+    <h2 class="font-semibold">{{ course.title }}</h2>
+    <p class="text-sm text-slate-500">{{ course.code }} | {{ course.department.name }}</p>
+    <p class="mt-2 text-sm">Credit hours: {{ course.credit_hours }}</p>
+    <p class="text-sm">Enrollments: {{ course.enrollment_count }}</p>
+  </div>
+  {% empty %}
+  <p class="text-slate-500">There are no courses yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

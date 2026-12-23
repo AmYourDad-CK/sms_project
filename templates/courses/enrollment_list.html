@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Enrollments{% endblock %}
+{% block content %}
+<div class="mb-4 flex flex-wrap justify-between gap-3">
+  <h1 class="text-2xl font-semibold">Enrollments</h1>
+  <a href="{% url 'courses:enrollment_create' %}" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm text-white">Add Enrollment</a>
+</div>
+<form method="get" class="mb-4 flex flex-wrap gap-2">
+  <input name="q" value="{{ q }}" placeholder="Student or course code" class="rounded-lg border px-3 py-2 text-sm">
+  <select name="status" class="rounded-lg border px-3 py-2 text-sm">
+    <option value="">All statuses</option>
+    {% for value, label in statuses %}<option value="{{ value }}" {% if value == status %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <button class="rounded-lg bg-indigo-600 px-4 py-2 text-sm text-white">Filter</button>
+</form>
+<div class="overflow-x-auto rounded-xl bg-white shadow">
+  <table class="min-w-full divide-y text-left text-sm">
+    <thead class="bg-slate-100"><tr><th class="px-4 py-3">Student</th><th class="px-4 py-3">Course</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Date</th><th class="px-4 py-3">Actions</th></tr></thead>
+    <tbody class="divide-y">
+    {% for e in page_obj %}
+      {% url 'students:detail' e.student.pk as view_url %}{% url 'courses:enrollment_update' e.pk as edit_url %}{% url 'courses:enrollment_delete' e.pk as delete_url %}
+      <tr><td class="px-4 py-3">{{ e.student.full_name }}</td><td class="px-4 py-3">{{ e.course.code }}</td><td class="px-4 py-3">{{ e.get_status_display }}</td><td class="px-4 py-3">{{ e.enrolled_at|date:"d M Y" }}</td><td class="px-4 py-3">{% include "includes/actions.html" with view=view_url edit=edit_url delete=delete_url %}</td></tr>
+    {% empty %}
+      <tr><td colspan="5" class="px-4 py-8 text-center">No enrollments found. <a href="{% url 'courses:enrollment_create' %}" class="underline">Add one</a>.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "includes/pagination.html" %}
+{% endblock %}

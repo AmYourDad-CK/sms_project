@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ student.full_name }}{% endblock %}
+{% block content %}
+<div class="mb-4 flex flex-wrap items-center gap-4">
+  {% if student.profile_image %}
+    <img src="{{ student.profile_image.url }}" alt="{{ student.full_name }}" class="h-32 w-32 rounded-full object-cover">
+  {% else %}
+    <div class="flex h-32 w-32 items-center justify-center rounded-full bg-indigo-100 text-4xl font-semibold text-indigo-700">{{ student.full_name|first|upper }}</div>
+  {% endif %}
+  <h1 class="text-2xl font-semibold">{{ student.full_name }}</h1>
+</div>
+
+<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+  <section class="rounded-xl bg-white p-5 shadow">
+    <h2 class="mb-2 font-semibold">Personal information</h2>
+    <p>Full name: {{ student.full_name }}</p>
+    <p class="break-all">Email: {{ student.email }}</p>
+    <p>Roll number: {{ student.roll_number }}</p>
+    <p>Date of birth: {{ student.date_of_birth|date:"d M Y"|default:"Not provided" }}</p>
+    <p>Phone: {{ student.phone|default:"Not provided" }}</p>
+    <p>Joined: {{ student.joined_at|date:"d M Y" }}</p>
+    <p>Status: {% if student.is_active %}<span class="text-green-700">Active</span>{% else %}<span class="text-red-700">Inactive</span>{% endif %}</p>
+  </section>
+  <section class="rounded-xl bg-white p-5 shadow">
+    <h2 class="mb-2 font-semibold">Department</h2>
+    <p><a href="{% url 'students:list' %}?department={{ student.department.pk }}" class="text-indigo-700 underline">{{ student.department.name }}</a> ({{ student.department.code }})</p>
+    <p class="text-slate-600">{{ student.department.description }}</p>
+  </section>
+</div>
+
+<div class="mt-4 overflow-x-auto rounded-xl bg-white shadow">
+  <table class="min-w-full divide-y divide-slate-200 text-sm">
+    <thead class="bg-slate-100 text-left">
+      <tr><th class="px-4 py-3">Code</th><th class="px-4 py-3">Title</th><th class="px-4 py-3">Credits</th><th class="px-4 py-3">Enrolled on</th><th class="px-4 py-3">Status</th></tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+      {% for e in enrollments %}
+      <tr class="table-row-hover">
+        <td class="px-4 py-3">{{ e.course.code }}</td>
+        <td class="px-4 py-3">{{ e.course.title }}</td>
+        <td class="px-4 py-3">{{ e.course.credit_hours }}</td>
+        <td class="px-4 py-3">{{ e.enrolled_at|date:"d M Y" }}</td>
+        <td class="px-4 py-3"><span class="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs text-indigo-800">{{ e.get_status_display }}</span></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">No enrollments yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="mt-4 flex gap-3">
+  <a href="{% url 'students:update' student.pk %}" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm text-white hover:bg-indigo-700">Edit</a>
+  <a href="{% url 'students:list' %}" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm hover:bg-white">Back to list</a>
+  <a href="{% url 'students:delete' student.pk %}" class="rounded-lg bg-red-600 px-4 py-2.5 text-sm text-white">Delete</a>
+</div>
+{% endblock %}

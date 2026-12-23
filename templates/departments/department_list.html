@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Departments{% endblock %}
+{% block content %}
+<div class="mb-4 flex flex-wrap justify-between gap-3">
+  <h1 class="text-2xl font-semibold">Departments</h1>
+  <a href="{% url 'departments:create' %}" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm text-white">Add Department</a>
+</div>
+<form method="get" class="mb-4 flex gap-2">
+  <input name="q" value="{{ q }}" placeholder="Name or code" class="min-w-0 rounded-lg border px-3 py-2 text-sm">
+  <button class="rounded-lg bg-indigo-600 px-4 py-2 text-sm text-white">Search</button>
+</form>
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  {% for d in departments %}
+    {% url 'departments:detail' d.pk as view_url %}{% url 'departments:update' d.pk as edit_url %}{% url 'departments:delete' d.pk as delete_url %}
+    <div class="rounded-xl bg-white p-5 shadow">
+      <h2 class="font-semibold">{{ d.name }} ({{ d.code }})</h2>
+      <p class="my-2 text-sm">{{ d.description|truncatewords:15 }}</p>
+      <p class="text-sm">Students: {{ d.student_count }} | Courses: {{ d.course_count }}</p>
+      {% include "includes/actions.html" with view=view_url edit=edit_url delete=delete_url %}
+    </div>
+  {% empty %}
+    <p>No departments found. <a href="{% url 'departments:create' %}" class="underline">Add one</a>.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ department.name }}{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-semibold">{{ department.name }} ({{ department.code }})</h1>
+<p class="my-2">{{ department.description }}</p>
+<a href="{% url 'departments:update' department.pk %}" class="mr-4 underline">Edit</a>
+<a href="{% url 'departments:delete' department.pk %}" class="text-red-600 underline">Delete</a>
+<div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+  <section class="rounded-xl bg-white p-5 shadow"><h2 class="mb-2 font-semibold">Students</h2>
+    {% for s in students %}<p><a href="{% url 'students:detail' s.pk %}" class="underline">{{ s.full_name }}</a></p>{% empty %}<p>No students.</p>{% endfor %}
+  </section>
+  <section class="rounded-xl bg-white p-5 shadow"><h2 class="mb-2 font-semibold">Courses</h2>
+    {% for c in courses %}<p><a href="{% url 'courses:detail' c.pk %}" class="underline">{{ c.code }} {{ c.title }}</a></p>{% empty %}<p>No courses.</p>{% endfor %}
+  </section>
+</div>
+{% endblock %}
